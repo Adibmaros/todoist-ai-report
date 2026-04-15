@@ -54,18 +54,13 @@ defineProps<{
         <div style="display:flex; align-items:center; gap:16px;">
           <div style="
             width: 44px; height: 44px;
-            background: rgba(255,255,255,0.18);
+            background: #ffffff;
             border-radius: 10px;
             display:flex; align-items:center; justify-content:center;
             flex-shrink:0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
           ">
-            <!-- Bar chart SVG (inline, no Vue component dependency for pdf capture) -->
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="20" x2="18" y2="10"/>
-              <line x1="12" y1="20" x2="12" y2="4"/>
-              <line x1="6"  y1="20" x2="6"  y2="14"/>
-              <line x1="2"  y1="20" x2="22" y2="20"/>
-            </svg>
+            <img src="/logo.svg" style="width:30px; height:30px; object-fit:contain;" />
           </div>
           <div>
             <p style="color:rgba(255,255,255,0.55); font-size:9px; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; margin:0 0 5px;">

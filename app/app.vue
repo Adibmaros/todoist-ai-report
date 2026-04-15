@@ -31,6 +31,7 @@ const isExporting = ref(false)
 const fileName = ref('')
 const apiKey = ref('')
 const showKeyInput = ref(false)
+const showGuide = ref(false)
 const errorMsg = ref('')
 
 // ─── Init API key ─────────────────────────────────────────────────────────────
@@ -192,7 +193,16 @@ const generatedAt = computed(() =>
   <div class="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-emerald-100">
 
     <!-- Navbar -->
-    <AppHeader :on-open-key="() => showKeyInput = true" />
+    <AppHeader 
+      :on-open-key="() => showKeyInput = true" 
+      :on-open-guide="() => showGuide = true"
+    />
+
+    <!-- Guide Modal -->
+    <GuideModal
+      v-if="showGuide"
+      @close="showGuide = false"
+    />
 
     <!-- API Key Modal -->
     <ApiKeyModal
@@ -207,6 +217,12 @@ const generatedAt = computed(() =>
 
       <!-- ── Hero (before any file) ───────────────────────────── -->
       <section v-if="!markdownContent && !aiResponse" class="text-center mb-12 md:mb-16" v-motion-fade>
+        <div class="flex justify-center mb-10">
+          <div class="w-24 h-24 p-3 bg-white rounded-3xl shadow-xl shadow-emerald-100 border border-emerald-50 relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <img src="/logo.svg" alt="Todoist Insights" class="w-full h-full object-contain relative z-10" />
+          </div>
+        </div>
         <h2 class="text-3xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
           Optimalkan Sistem Kerja Anda.
         </h2>
