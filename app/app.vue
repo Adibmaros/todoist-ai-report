@@ -33,12 +33,17 @@ const apiKey = ref('')
 const showKeyInput = ref(false)
 const errorMsg = ref('')
 
-// ─── Init API key from storage ────────────────────────────────────────────────
+// ─── Init API key ─────────────────────────────────────────────────────────────
 const runtimeConfig = useRuntimeConfig()
 onMounted(() => {
-  const storedKey = localStorage.getItem('groq_api_key') || (runtimeConfig.public.groqApiKey as string)
-  if (storedKey && storedKey.length > 10) {
-    apiKey.value = storedKey
+  // Prioritas: .env (runtimeConfig) > localStorage
+  const envKey = runtimeConfig.public.groqApiKey as string
+  const localKey = localStorage.getItem('groq_api_key')
+  
+  if (envKey && envKey.length > 10) {
+    apiKey.value = envKey
+  } else if (localKey && localKey.length > 10) {
+    apiKey.value = localKey
   } else {
     showKeyInput.value = true
   }
